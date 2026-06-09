@@ -1,0 +1,208 @@
+import React, { useState, useMemo } from 'react';
+import {
+  View,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../types';
+import { BookCard } from '../components/BookCard';
+import { Header } from '../components/Header';
+import { SearchBar } from '../components/SearchBar';
+import { useCart } from '../context/CartContext';
+import { booksData, categories } from '../data/books';
+import { colors, spacing, typography, borderRadius } from '../utils/theme';
+import { scaleHeight } from '../utils/responsive';
+
+type BrowseScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'MainTabs'>;
+
+interface BrowseScreenProps {
+  navigation: BrowseScreenNavigationProp;
+}
+
+export const BrowseScreen: React.FC<BrowseScreenProps> = ({ navigation }) => {
+  const { addToCart } = useCart();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
+  const filteredBooks = useMemo(() => {
+    let filtered = booksData;
+
+    // Filter by category
+    if (selectedCategory !== 'All') {
+      filtered = filtered.filter(book => book.category === selectedCategory);
+    }
+
+    // Filter by search query
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase();
+      filtered = filtered.filter(
+        book =>
+          book.title.toLowerCase().includes(query) ||
+          book.author.toLowerCase().includes(query) ||
+          book.category.toLowerCase().includes(query)
+      );
+    }
+
+    return filtered;
+  }, [searchQuery, selectedCategory]);
+
+  const handleBookPress = (bookId: string) => {
+    navigation.navigate('BookDetail', { bookId });
+  };
+
+  return (
+    <View style={styles.container}>
+      <Header title="Browse Books" />
+      
+      <View style={styles.content}>
+        {/* Search Bar */}
+        <View style={styles.searchContainer}>
+          <SearchBar
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            onClear={() => setSearchQuery('')}
+          />
+        </View>
+
+        {/* Category Filter */}
+        <View style={styles.categoriesContainer}>
+          <FlatList
+            horizontal
+            data={categories}
+            keyExtractor={item => item}
+            renderItem={({ item }) => (
+              <TouchableOpacity
+                style={[
+                  styles.categoryChip,
+                  selectedCategory === item && styles.categoryChipActive,
+                ]}
+                onPress={() => setSelectedCategory(item)}
+              >
+                <Text
+                  style={[
+                    styles.categoryChipText,
+                    selectedCategory === item && styles.categoryChipTextActive,
+                  ]}
+                >
+                  {item}
+                </Text>
+              </TouchableOpacity>
+            )}
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.categoriesList}
+          />
+        </View>
+
+        {/* Results Count */}
+        <View style={styles.resultsHeader}>
+          <Text style={styles.resultsText}>
+            {filteredBooks.length} {filteredBooks.length === 1 ? 'book' : 'books'} found
+          </Text>
+        </View>
+
+        {/* Books Grid */}
+        <FlatList
+          data={filteredBooks}
+          keyExtractor={item => item.id}
+          renderItem={({ item }) => (
+            <View style={styles.bookCardWrapper}>
+              <BookCard
+                book={item}
+                onPress={() => handleBookPress(item.id)}
+                onAddToCart={() => addToCart(item)}
+              />
+            </View>
+          )}
+          numColumns={2}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.booksList}
+          ListEmptyComponent={
+            <View style={styles.emptyContainer}>
+              <Text style={styles.emptyText}>No books found</Text>
+              <Text style={styles.emptySubtext}>
+                Try adjusting your search or filters
+              </Text>
+            </View>
+          }
+        />
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  content: {
+    flex: 1,
+  },
+  searchContainer: {
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.md,
+  },
+  categoriesContainer: {
+    marginBottom: spacing.md,
+  },
+  categoriesList: {
+    paddingHorizontal: spacing.md,
+  },
+  categoryChip: {
+    backgroundColor: colors.surface,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: borderRadius.round,
+    marginRight: spacing.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  categoryChipActive: {
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
+  },
+  categoryChipText: {
+    ...typography.body2,
+    color: colors.text,
+    fontWeight: '600',
+  },
+  categoryChipTextActive: {
+    color: colors.white,
+  },
+  resultsHeader: {
+    paddingHorizontal: spacing.md,
+    paddingBottom: spacing.sm,
+  },
+  resultsText: {
+    ...typography.body2,
+    color: colors.textSecondary,
+  },
+  booksList: {
+    paddingHorizontal: spacing.md,
+    paddingBottom: spacing.xl,
+  },
+  bookCardWrapper: {
+    flex: 1,
+    maxWidth: '50%',
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: spacing.xxl,
+  },
+  emptyText: {
+    ...typography.h5,
+    color: colors.textSecondary,
+    marginBottom: spacing.sm,
+  },
+  emptySubtext: {
+    ...typography.body2,
+    color: colors.textLight,
+  },
+});
+
+// Made with Bob

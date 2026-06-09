@@ -1,97 +1,215 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📚 Bookstore App - React Native eCommerce Solution
 
-# Getting Started
+A fully responsive, feature-rich eCommerce bookstore application built with React Native, designed to work seamlessly across iOS and Android devices.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 🌟 Features
 
-## Step 1: Start Metro
+### Core Functionality
+- **Home Screen**: Featured books, categories, and new arrivals
+- **Browse & Search**: Advanced search with category filtering
+- **Book Details**: Comprehensive book information with ratings and reviews
+- **Shopping Cart**: Full cart management with quantity controls
+- **User Profile**: Account management and settings
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### Technical Features
+- ✅ Fully responsive design with custom scaling utilities
+- ✅ TypeScript for type safety
+- ✅ Context API for state management
+- ✅ React Navigation for seamless navigation
+- ✅ Custom theme system with consistent styling
+- ✅ Optimized for multiple screen sizes (phones & tablets)
+- ✅ Clean, maintainable code architecture
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## 📱 Responsive Design
 
-```sh
-# Using npm
-npm start
+The app uses custom responsive utilities that scale based on device dimensions:
 
-# OR using Yarn
-yarn start
+- **scaleWidth()**: Scales values based on screen width
+- **scaleHeight()**: Scales values based on screen height
+- **scaleFontSize()**: Scales fonts with PixelRatio for crisp text
+- **moderateScale()**: Provides balanced scaling
+- **Breakpoints**: Supports small, medium, large, tablet, and desktop sizes
+
+## 🏗️ Project Structure
+
+```
+BookstoreApp/
+├── src/
+│   ├── components/          # Reusable UI components
+│   │   ├── BookCard.tsx
+│   │   ├── Header.tsx
+│   │   └── SearchBar.tsx
+│   ├── screens/            # Screen components
+│   │   ├── HomeScreen.tsx
+│   │   ├── BrowseScreen.tsx
+│   │   ├── BookDetailScreen.tsx
+│   │   ├── CartScreen.tsx
+│   │   └── ProfileScreen.tsx
+│   ├── navigation/         # Navigation configuration
+│   │   └── AppNavigator.tsx
+│   ├── context/           # State management
+│   │   └── CartContext.tsx
+│   ├── utils/             # Utility functions
+│   │   ├── responsive.ts
+│   │   └── theme.ts
+│   ├── data/              # Sample data
+│   │   └── books.ts
+│   └── types/             # TypeScript types
+│       └── index.ts
+├── App.tsx                # Root component
+└── package.json
 ```
 
-## Step 2: Build and run your app
+## 🚀 Getting Started
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### Prerequisites
 
-### Android
+- Node.js >= 22.11.0
+- npm or yarn
+- React Native development environment set up
+- For iOS: Xcode and CocoaPods
+- For Android: Android Studio and SDK
 
-```sh
-# Using npm
-npm run android
+### Installation
 
-# OR using Yarn
-yarn android
-```
+1. **Navigate to the project directory:**
+   ```bash
+   cd BookstoreApp
+   ```
 
-### iOS
+2. **Install dependencies:**
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+3. **For iOS, install CocoaPods dependencies:**
+   ```bash
+   cd ios
+   bundle install
+   bundle exec pod install
+   cd ..
+   ```
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### Running the App
 
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+#### iOS
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
+# or
+npx react-native run-ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+#### Android
+```bash
+npm run android
+# or
+npx react-native run-android
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+#### Start Metro Bundler
+```bash
+npm start
+# or
+npx react-native start
+```
 
-## Step 3: Modify your app
+## 🎨 Theme & Styling
 
-Now that you have successfully run the app, let's make changes!
+The app uses a centralized theme system with:
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+- **Colors**: Primary, secondary, background, text, and semantic colors
+- **Typography**: Consistent font sizes and weights (h1-h6, body, caption)
+- **Spacing**: Standardized spacing scale (xs, sm, md, lg, xl, xxl)
+- **Border Radius**: Consistent corner radii
+- **Shadows**: Elevation system for depth
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## 🛠️ Key Technologies
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- **React Native 0.85.3**: Cross-platform mobile framework
+- **TypeScript**: Type-safe development
+- **React Navigation**: Navigation library
+- **Context API**: State management
+- **React Native Safe Area Context**: Safe area handling
 
-## Congratulations! :tada:
+## 📦 Dependencies
 
-You've successfully run and modified your React Native App. :partying_face:
+### Core Dependencies
+- react: 19.2.3
+- react-native: 0.85.3
+- @react-navigation/native: ^7.0.13
+- @react-navigation/native-stack: ^7.1.10
+- @react-navigation/bottom-tabs: ^7.2.0
+- react-native-screens: ^4.4.0
+- react-native-gesture-handler: ^2.22.1
+- react-native-vector-icons: ^10.2.0
+- react-native-safe-area-context: ^5.5.2
 
-### Now what?
+## 🔧 Customization
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### Adding New Books
+Edit `src/data/books.ts` to add or modify book data.
 
-# Troubleshooting
+### Modifying Theme
+Update `src/utils/theme.ts` to customize colors, typography, and spacing.
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Adjusting Responsive Behavior
+Modify scaling functions in `src/utils/responsive.ts`.
 
-# Learn More
+## 📱 Screen Descriptions
 
-To learn more about React Native, take a look at the following resources:
+### Home Screen
+- Hero section with app branding
+- Featured books carousel
+- Category browsing
+- New arrivals section
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### Browse Screen
+- Search functionality
+- Category filtering
+- Grid view of all books
+- Real-time search results
+
+### Book Detail Screen
+- Full book information
+- High-quality cover image
+- Rating and reviews
+- Add to cart functionality
+- Stock status
+
+### Cart Screen
+- Cart items with quantity controls
+- Remove items functionality
+- Total calculation
+- Checkout button
+
+### Profile Screen
+- User information
+- Order statistics
+- Settings and preferences
+- Account management options
+
+## 🎯 Future Enhancements
+
+- [ ] User authentication
+- [ ] Payment integration
+- [ ] Order history
+- [ ] Wishlist functionality
+- [ ] Book reviews and ratings
+- [ ] Push notifications
+- [ ] Dark mode support
+- [ ] Offline support
+- [ ] Social sharing
+
+## 📄 License
+
+This project is created for demonstration purposes.
+
+## 👨‍💻 Development
+
+Built with ❤️ using React Native and modern development practices.
+
+---
+
+**Note**: This is a demonstration project showcasing responsive design and best practices in React Native development. The book data and images are for demonstration purposes only.
