@@ -21,17 +21,23 @@ const MainTabs = () => {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textLight,
+        tabBarInactiveTintColor: colors.textSecondary,
         tabBarStyle: {
-          paddingBottom: Platform.OS === 'ios' ? 20 : 5,
-          height: Platform.OS === 'ios' ? 85 : 60,
-          borderTopWidth: 1,
-          borderTopColor: colors.divider,
+          paddingBottom: Platform.OS === 'ios' ? 20 : 8,
+          paddingTop: 8,
+          height: Platform.OS === 'ios' ? 88 : 65,
+          borderTopWidth: 0,
           backgroundColor: colors.white,
+          shadowColor: colors.shadowDark,
+          shadowOffset: { width: 0, height: -4 },
+          shadowOpacity: 0.1,
+          shadowRadius: 12,
+          elevation: 8,
         },
         tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: '600',
+          fontSize: 11,
+          fontWeight: '700',
+          marginTop: 4,
         },
       }}
     >
@@ -72,7 +78,7 @@ const MainTabs = () => {
 };
 
 const TabIcon: React.FC<{ icon: string; color: string }> = ({ icon, color }) => {
-  return <Text style={{ fontSize: 26, color }}>{icon}</Text>;
+  return <Text style={{ fontSize: 28, color, fontWeight: '600' }}>{icon}</Text>;
 };
 
 export const AppNavigator = () => {

@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   },
   container: {
     backgroundColor: colors.primary,
-    ...shadows.small,
+    ...shadows.medium,
   },
   content: {
     flexDirection: 'row',
@@ -72,15 +72,16 @@ const styles = StyleSheet.create({
     marginRight: spacing.sm,
   },
   backIcon: {
-    fontSize: 24,
+    fontSize: 28,
     color: colors.white,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   title: {
     ...typography.h5,
     color: colors.white,
-    fontWeight: '700',
+    fontWeight: '800',
     flex: 1,
+    letterSpacing: 0.5,
   },
   rightContainer: {
     marginLeft: spacing.sm,

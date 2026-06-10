@@ -1,36 +1,53 @@
 import { scaleFontSize, moderateScale } from './responsive';
 
 export const colors = {
-  primary: '#2E7D32',
-  primaryDark: '#1B5E20',
-  primaryLight: '#4CAF50',
-  secondary: '#FF6F00',
-  secondaryDark: '#E65100',
-  secondaryLight: '#FF9800',
+  // Modern gradient-friendly primary colors
+  primary: '#6366F1', // Indigo - modern, professional
+  primaryDark: '#4F46E5',
+  primaryLight: '#818CF8',
+  primaryGradientStart: '#6366F1',
+  primaryGradientEnd: '#8B5CF6', // Purple accent
   
-  background: '#FFFFFF',
-  surface: '#F5F5F5',
+  // Vibrant secondary colors
+  secondary: '#F59E0B', // Amber - warm, inviting
+  secondaryDark: '#D97706',
+  secondaryLight: '#FBBF24',
+  
+  // Modern neutral backgrounds
+  background: '#F9FAFB', // Soft gray background
+  surface: '#FFFFFF',
   card: '#FFFFFF',
+  cardHover: '#F3F4F6',
   
-  text: '#212121',
-  textSecondary: '#757575',
-  textLight: '#BDBDBD',
+  // Text hierarchy
+  text: '#111827', // Near black for better readability
+  textSecondary: '#6B7280',
+  textLight: '#9CA3AF',
   
-  border: '#E0E0E0',
-  divider: '#EEEEEE',
+  // Borders and dividers
+  border: '#E5E7EB',
+  divider: '#F3F4F6',
   
-  success: '#4CAF50',
-  warning: '#FFC107',
-  error: '#F44336',
-  info: '#2196F3',
+  // Status colors
+  success: '#10B981', // Emerald
+  warning: '#F59E0B', // Amber
+  error: '#EF4444', // Red
+  info: '#3B82F6', // Blue
   
-  rating: '#FFC107',
-  discount: '#F44336',
+  // Special purpose
+  rating: '#FBBF24', // Gold
+  discount: '#EF4444',
+  badge: '#8B5CF6', // Purple
   
+  // Base colors
   white: '#FFFFFF',
   black: '#000000',
   
+  // Overlays and shadows
   overlay: 'rgba(0, 0, 0, 0.5)',
+  shadowLight: 'rgba(99, 102, 241, 0.1)',
+  shadowMedium: 'rgba(99, 102, 241, 0.15)',
+  shadowDark: 'rgba(0, 0, 0, 0.1)',
 };
 
 export const spacing = {
