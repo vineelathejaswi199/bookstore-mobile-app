@@ -75,7 +75,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Featured Books</Text>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={() => tabNavigation.navigate('Browse')}>
               <Text style={styles.seeAll}>See All →</Text>
             </TouchableOpacity>
           </View>
@@ -126,7 +126,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>New Arrivals</Text>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={() => tabNavigation.navigate('Browse')}>
               <Text style={styles.seeAll}>See All →</Text>
             </TouchableOpacity>
           </View>
