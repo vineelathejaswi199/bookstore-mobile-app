@@ -8,7 +8,9 @@ import {
   StyleSheet,
 } from 'react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../types';
+import { useNavigation } from '@react-navigation/native';
+import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import { RootStackParamList, MainTabParamList } from '../types';
 import { BookCard } from '../components/BookCard';
 import { Header } from '../components/Header';
 import { useCart } from '../context/CartContext';
@@ -17,12 +19,14 @@ import { colors, spacing, typography } from '../utils/theme';
 import { scaleHeight } from '../utils/responsive';
 
 type HomeScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'MainTabs'>;
+type TabNavigationProp = BottomTabNavigationProp<MainTabParamList>;
 
 interface HomeScreenProps {
   navigation: HomeScreenNavigationProp;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
+  const tabNavigation = useNavigation<TabNavigationProp>();
   const { addToCart, getCartItemsCount, cartItems, updateQuantity } = useCart();
   const featuredBooks = booksData.filter(book => book.featured);
   const newArrivals = booksData.slice(0, 4);
@@ -34,6 +38,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const getBookQuantity = (bookId: string) => {
     const item = cartItems.find(item => item.book.id === bookId);
     return item ? item.quantity : 0;
+  };
+
+  const handleCategoryPress = (categoryName: string) => {
+    // Navigate to Browse tab
+    tabNavigation.navigate('Browse');
+    // Note: The category filter will need to be set via a shared state or event
   };
 
   const cartBadge = (
@@ -93,14 +103,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
           <Text style={styles.sectionTitle}>Browse by Category</Text>
           <View style={styles.categoriesGrid}>
             {[
-              { name: 'Fiction', icon: '📖' },
-              { name: 'Non-Fiction', icon: '📰' },
-              { name: 'Mystery', icon: '🔍' },
-              { name: 'Romance', icon: '💕' },
-              { name: 'Sci-Fi', icon: '🚀' },
+              { name: 'Classic Literature', icon: '📖' },
+              { name: 'Science Fiction', icon: '🚀' },
               { name: 'Fantasy', icon: '🐉' },
+              { name: 'Romance', icon: '💕' },
+              { name: 'Coming of Age', icon: '📚' },
+              { name: 'Mystery', icon: '🔍' },
             ].map((category) => (
-              <TouchableOpacity key={category.name} style={styles.categoryCard}>
+              <TouchableOpacity
+                key={category.name}
+                style={styles.categoryCard}
+                onPress={() => handleCategoryPress(category.name)}
+              >
                 <Text style={styles.categoryIcon}>{category.icon}</Text>
                 <Text style={styles.categoryText}>{category.name}</Text>
               </TouchableOpacity>

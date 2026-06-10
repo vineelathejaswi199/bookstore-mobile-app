@@ -33,6 +33,7 @@ export const BrowseScreen: React.FC<BrowseScreenProps> = ({ navigation }) => {
     // Filter by category
     if (selectedCategory !== 'All') {
       filtered = filtered.filter(book => book.category === selectedCategory);
+      console.log(`Filtering by category: ${selectedCategory}, found ${filtered.length} books`);
     }
 
     // Filter by search query
@@ -44,6 +45,7 @@ export const BrowseScreen: React.FC<BrowseScreenProps> = ({ navigation }) => {
           book.author.toLowerCase().includes(query) ||
           book.category.toLowerCase().includes(query)
       );
+      console.log(`Filtering by search: ${searchQuery}, found ${filtered.length} books`);
     }
 
     return filtered;
