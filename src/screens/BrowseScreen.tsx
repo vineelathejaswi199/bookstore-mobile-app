@@ -23,7 +23,7 @@ interface BrowseScreenProps {
 }
 
 export const BrowseScreen: React.FC<BrowseScreenProps> = ({ navigation }) => {
-  const { addToCart } = useCart();
+  const { addToCart, cartItems, updateQuantity } = useCart();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -51,6 +51,11 @@ export const BrowseScreen: React.FC<BrowseScreenProps> = ({ navigation }) => {
 
   const handleBookPress = (bookId: string) => {
     navigation.navigate('BookDetail', { bookId });
+  };
+
+  const getBookQuantity = (bookId: string) => {
+    const item = cartItems.find(item => item.book.id === bookId);
+    return item ? item.quantity : 0;
   };
 
   return (
@@ -113,6 +118,8 @@ export const BrowseScreen: React.FC<BrowseScreenProps> = ({ navigation }) => {
                 book={item}
                 onPress={() => handleBookPress(item.id)}
                 onAddToCart={() => addToCart(item)}
+                cartQuantity={getBookQuantity(item.id)}
+                onUpdateQuantity={(quantity) => updateQuantity(item.id, quantity)}
               />
             </View>
           )}

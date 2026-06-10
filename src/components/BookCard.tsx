@@ -14,9 +14,17 @@ interface BookCardProps {
   book: Book;
   onPress: () => void;
   onAddToCart?: () => void;
+  cartQuantity?: number;
+  onUpdateQuantity?: (quantity: number) => void;
 }
 
-export const BookCard: React.FC<BookCardProps> = ({ book, onPress, onAddToCart }) => {
+export const BookCard: React.FC<BookCardProps> = ({
+  book,
+  onPress,
+  onAddToCart,
+  cartQuantity = 0,
+  onUpdateQuantity,
+}) => {
   const hasDiscount = book.originalPrice && book.originalPrice > book.price;
 
   return (
@@ -58,7 +66,7 @@ export const BookCard: React.FC<BookCardProps> = ({ book, onPress, onAddToCart }
           )}
         </View>
         
-        {onAddToCart && (
+        {onAddToCart && cartQuantity === 0 && (
           <TouchableOpacity
             style={styles.addButton}
             onPress={(e) => {
@@ -69,6 +77,34 @@ export const BookCard: React.FC<BookCardProps> = ({ book, onPress, onAddToCart }
           >
             <Text style={styles.addButtonText}>Add to Cart</Text>
           </TouchableOpacity>
+        )}
+        
+        {cartQuantity > 0 && onUpdateQuantity && (
+          <View style={styles.quantityContainer}>
+            <TouchableOpacity
+              style={styles.quantityButton}
+              onPress={(e) => {
+                e.stopPropagation();
+                onUpdateQuantity(cartQuantity - 1);
+              }}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.quantityButtonText}>−</Text>
+            </TouchableOpacity>
+            
+            <Text style={styles.quantity}>{cartQuantity}</Text>
+            
+            <TouchableOpacity
+              style={styles.quantityButton}
+              onPress={(e) => {
+                e.stopPropagation();
+                onUpdateQuantity(cartQuantity + 1);
+              }}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.quantityButtonText}>+</Text>
+            </TouchableOpacity>
+          </View>
         )}
       </View>
     </TouchableOpacity>
@@ -165,6 +201,34 @@ const styles = StyleSheet.create({
     ...typography.caption,
     color: colors.white,
     fontWeight: '600',
+  },
+  quantityContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.sm,
+    padding: spacing.xs,
+  },
+  quantityButton: {
+    width: 28,
+    height: 28,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.primary,
+    borderRadius: borderRadius.sm,
+  },
+  quantityButtonText: {
+    ...typography.body1,
+    color: colors.white,
+    fontWeight: '700',
+  },
+  quantity: {
+    ...typography.body1,
+    fontWeight: '600',
+    color: colors.text,
+    minWidth: 30,
+    textAlign: 'center',
   },
 });
 

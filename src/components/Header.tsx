@@ -6,6 +6,7 @@ import {
   StyleSheet,
   StatusBar,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, spacing, typography, shadows } from '../utils/theme';
 import { scaleHeight } from '../utils/responsive';
 
@@ -23,7 +24,7 @@ export const Header: React.FC<HeaderProps> = ({
   rightComponent,
 }) => {
   return (
-    <>
+    <SafeAreaView edges={['top']} style={styles.safeArea}>
       <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
       <View style={styles.container}>
         <View style={styles.content}>
@@ -46,11 +47,14 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </View>
       </View>
-    </>
+    </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
+  safeArea: {
+    backgroundColor: colors.primary,
+  },
   container: {
     backgroundColor: colors.primary,
     ...shadows.small,

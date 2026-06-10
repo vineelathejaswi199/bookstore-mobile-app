@@ -1,14 +1,16 @@
 import React from 'react';
+import { Text, Platform } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { RootStackParamList, MainTabParamList } from '../types';
+import { colors } from '../utils/theme';
 import { HomeScreen } from '../screens/HomeScreen';
 import { BrowseScreen } from '../screens/BrowseScreen';
 import { CartScreen } from '../screens/CartScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { BookDetailScreen } from '../screens/BookDetailScreen';
-import { colors } from '../utils/theme';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -21,11 +23,11 @@ const MainTabs = () => {
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textLight,
         tabBarStyle: {
+          paddingBottom: Platform.OS === 'ios' ? 20 : 5,
+          height: Platform.OS === 'ios' ? 85 : 60,
           borderTopWidth: 1,
           borderTopColor: colors.divider,
-          paddingTop: 8,
-          paddingBottom: 8,
-          height: 60,
+          backgroundColor: colors.white,
         },
         tabBarLabelStyle: {
           fontSize: 12,
@@ -38,6 +40,7 @@ const MainTabs = () => {
         component={HomeScreen}
         options={{
           tabBarIcon: ({ color }) => <TabIcon icon="🏠" color={color} />,
+          tabBarLabel: 'Home',
         }}
       />
       <Tab.Screen
@@ -45,6 +48,7 @@ const MainTabs = () => {
         component={BrowseScreen}
         options={{
           tabBarIcon: ({ color }) => <TabIcon icon="📚" color={color} />,
+          tabBarLabel: 'Browse',
         }}
       />
       <Tab.Screen
@@ -52,6 +56,7 @@ const MainTabs = () => {
         component={CartScreen}
         options={{
           tabBarIcon: ({ color }) => <TabIcon icon="🛒" color={color} />,
+          tabBarLabel: 'Cart',
         }}
       />
       <Tab.Screen
@@ -59,28 +64,31 @@ const MainTabs = () => {
         component={ProfileScreen}
         options={{
           tabBarIcon: ({ color }) => <TabIcon icon="👤" color={color} />,
+          tabBarLabel: 'Profile',
         }}
       />
     </Tab.Navigator>
   );
 };
 
-const TabIcon: React.FC<{ icon: string; color: string }> = ({ icon }) => {
-  return <span style={{ fontSize: 24 }}>{icon}</span>;
+const TabIcon: React.FC<{ icon: string; color: string }> = ({ icon, color }) => {
+  return <Text style={{ fontSize: 26, color }}>{icon}</Text>;
 };
 
 export const AppNavigator = () => {
   return (
-    <NavigationContainer>
-      <Stack.Navigator
-        screenOptions={{
-          headerShown: false,
-        }}
-      >
-        <Stack.Screen name="MainTabs" component={MainTabs} />
-        <Stack.Screen name="BookDetail" component={BookDetailScreen} />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <SafeAreaProvider>
+      <NavigationContainer>
+        <Stack.Navigator
+          screenOptions={{
+            headerShown: false,
+          }}
+        >
+          <Stack.Screen name="MainTabs" component={MainTabs} />
+          <Stack.Screen name="BookDetail" component={BookDetailScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 };
 

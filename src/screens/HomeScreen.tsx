@@ -23,12 +23,17 @@ interface HomeScreenProps {
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
-  const { addToCart, getCartItemsCount } = useCart();
+  const { addToCart, getCartItemsCount, cartItems, updateQuantity } = useCart();
   const featuredBooks = booksData.filter(book => book.featured);
   const newArrivals = booksData.slice(0, 4);
 
   const handleBookPress = (bookId: string) => {
     navigation.navigate('BookDetail', { bookId });
+  };
+
+  const getBookQuantity = (bookId: string) => {
+    const item = cartItems.find(item => item.book.id === bookId);
+    return item ? item.quantity : 0;
   };
 
   const cartBadge = (
@@ -74,6 +79,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
                 book={item}
                 onPress={() => handleBookPress(item.id)}
                 onAddToCart={() => addToCart(item)}
+                cartQuantity={getBookQuantity(item.id)}
+                onUpdateQuantity={(quantity) => updateQuantity(item.id, quantity)}
               />
             )}
             showsHorizontalScrollIndicator={false}
@@ -85,13 +92,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Browse by Category</Text>
           <View style={styles.categoriesGrid}>
-            {['Fiction', 'Non-Fiction', 'Mystery', 'Romance', 'Sci-Fi', 'Fantasy'].map(
-              (category) => (
-                <TouchableOpacity key={category} style={styles.categoryCard}>
-                  <Text style={styles.categoryText}>{category}</Text>
-                </TouchableOpacity>
-              )
-            )}
+            {[
+              { name: 'Fiction', icon: '📖' },
+              { name: 'Non-Fiction', icon: '📰' },
+              { name: 'Mystery', icon: '🔍' },
+              { name: 'Romance', icon: '💕' },
+              { name: 'Sci-Fi', icon: '🚀' },
+              { name: 'Fantasy', icon: '🐉' },
+            ].map((category) => (
+              <TouchableOpacity key={category.name} style={styles.categoryCard}>
+                <Text style={styles.categoryIcon}>{category.icon}</Text>
+                <Text style={styles.categoryText}>{category.name}</Text>
+              </TouchableOpacity>
+            ))}
           </View>
         </View>
 
@@ -113,6 +126,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
                 book={item}
                 onPress={() => handleBookPress(item.id)}
                 onAddToCart={() => addToCart(item)}
+                cartQuantity={getBookQuantity(item.id)}
+                onUpdateQuantity={(quantity) => updateQuantity(item.id, quantity)}
               />
             )}
             showsHorizontalScrollIndicator={false}
@@ -211,6 +226,12 @@ const styles = StyleSheet.create({
     borderRadius: spacing.md,
     borderWidth: 1,
     borderColor: colors.border,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  categoryIcon: {
+    fontSize: 20,
   },
   categoryText: {
     ...typography.body2,

@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   StyleSheet,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Header } from '../components/Header';
 import { useCart } from '../context/CartContext';
 import { colors, spacing, typography, borderRadius, shadows } from '../utils/theme';
@@ -92,16 +93,18 @@ export const CartScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}
       />
 
-      <View style={styles.footer}>
-        <View style={styles.totalContainer}>
-          <Text style={styles.totalLabel}>Total:</Text>
-          <Text style={styles.totalAmount}>${getCartTotal().toFixed(2)}</Text>
+      <SafeAreaView edges={['bottom']} style={styles.footerSafeArea}>
+        <View style={styles.footer}>
+          <View style={styles.totalContainer}>
+            <Text style={styles.totalLabel}>Total:</Text>
+            <Text style={styles.totalAmount}>${getCartTotal().toFixed(2)}</Text>
+          </View>
+          
+          <TouchableOpacity style={styles.checkoutButton} activeOpacity={0.8}>
+            <Text style={styles.checkoutButtonText}>Proceed to Checkout</Text>
+          </TouchableOpacity>
         </View>
-        
-        <TouchableOpacity style={styles.checkoutButton} activeOpacity={0.8}>
-          <Text style={styles.checkoutButtonText}>Proceed to Checkout</Text>
-        </TouchableOpacity>
-      </View>
+      </SafeAreaView>
     </View>
   );
 };
@@ -210,6 +213,9 @@ const styles = StyleSheet.create({
     ...typography.body2,
     color: colors.white,
     fontWeight: '600',
+  },
+  footerSafeArea: {
+    backgroundColor: colors.white,
   },
   footer: {
     padding: spacing.md,
