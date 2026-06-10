@@ -39,7 +39,7 @@ const MainTabs = () => {
         name="Home"
         component={HomeScreen}
         options={{
-          tabBarIcon: ({ color }) => <TabIcon icon="🏠" color={color} />,
+          tabBarIcon: ({ color }) => <TabIcon icon="●" color={color} />,
           tabBarLabel: 'Home',
         }}
       />
@@ -47,7 +47,7 @@ const MainTabs = () => {
         name="Browse"
         component={BrowseScreen}
         options={{
-          tabBarIcon: ({ color }) => <TabIcon icon="📚" color={color} />,
+          tabBarIcon: ({ color }) => <TabIcon icon="■" color={color} />,
           tabBarLabel: 'Browse',
         }}
       />
@@ -55,7 +55,7 @@ const MainTabs = () => {
         name="Cart"
         component={CartScreen}
         options={{
-          tabBarIcon: ({ color }) => <TabIcon icon="🛒" color={color} />,
+          tabBarIcon: ({ color }) => <TabIcon icon="▲" color={color} />,
           tabBarLabel: 'Cart',
         }}
       />
@@ -63,7 +63,7 @@ const MainTabs = () => {
         name="Profile"
         component={ProfileScreen}
         options={{
-          tabBarIcon: ({ color }) => <TabIcon icon="👤" color={color} />,
+          tabBarIcon: ({ color }) => <TabIcon icon="★" color={color} />,
           tabBarLabel: 'Profile',
         }}
       />

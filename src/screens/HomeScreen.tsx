@@ -48,7 +48,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
 
   const cartBadge = (
     <View style={styles.cartBadgeContainer}>
-      <Text style={styles.cartIcon}>🛒</Text>
+      <Text style={styles.cartIcon}>◉</Text>
       {getCartItemsCount() > 0 && (
         <View style={styles.badge}>
           <Text style={styles.badgeText}>{getCartItemsCount()}</Text>
@@ -103,12 +103,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
           <Text style={styles.sectionTitle}>Browse by Category</Text>
           <View style={styles.categoriesGrid}>
             {[
-              { name: 'Classic Literature', icon: '📖' },
-              { name: 'Science Fiction', icon: '🚀' },
-              { name: 'Fantasy', icon: '🐉' },
-              { name: 'Romance', icon: '💕' },
-              { name: 'Coming of Age', icon: '📚' },
-              { name: 'Mystery', icon: '🔍' },
+              { name: 'Classic Literature', icon: '◈' },
+              { name: 'Science Fiction', icon: '◆' },
+              { name: 'Fantasy', icon: '◇' },
+              { name: 'Romance', icon: '♥' },
+              { name: 'Coming of Age', icon: '◉' },
+              { name: 'Mystery', icon: '◎' },
             ].map((category) => (
               <TouchableOpacity
                 key={category.name}

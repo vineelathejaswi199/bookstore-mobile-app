@@ -64,7 +64,7 @@ export const CartScreen: React.FC = () => {
       <View style={styles.container}>
         <Header title="Shopping Cart" />
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyIcon}>🛒</Text>
+          <Text style={styles.emptyIcon}>◉</Text>
           <Text style={styles.emptyTitle}>Your cart is empty</Text>
           <Text style={styles.emptySubtitle}>
             Add some books to get started

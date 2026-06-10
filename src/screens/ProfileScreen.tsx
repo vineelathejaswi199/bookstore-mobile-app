@@ -12,14 +12,14 @@ import { scaleHeight } from '../utils/responsive';
 
 export const ProfileScreen: React.FC = () => {
   const menuItems = [
-    { icon: '📦', title: 'My Orders', subtitle: 'View your order history' },
-    { icon: '❤️', title: 'Wishlist', subtitle: 'Your saved books' },
-    { icon: '📍', title: 'Addresses', subtitle: 'Manage delivery addresses' },
-    { icon: '💳', title: 'Payment Methods', subtitle: 'Manage payment options' },
-    { icon: '🔔', title: 'Notifications', subtitle: 'Manage notifications' },
-    { icon: '⚙️', title: 'Settings', subtitle: 'App preferences' },
-    { icon: '❓', title: 'Help & Support', subtitle: 'Get help' },
-    { icon: '📄', title: 'Terms & Privacy', subtitle: 'Legal information' },
+    { icon: '◈', title: 'My Orders', subtitle: 'View your order history' },
+    { icon: '♥', title: 'Wishlist', subtitle: 'Your saved books' },
+    { icon: '◉', title: 'Addresses', subtitle: 'Manage delivery addresses' },
+    { icon: '◎', title: 'Payment Methods', subtitle: 'Manage payment options' },
+    { icon: '◆', title: 'Notifications', subtitle: 'Manage notifications' },
+    { icon: '◇', title: 'Settings', subtitle: 'App preferences' },
+    { icon: '?', title: 'Help & Support', subtitle: 'Get help' },
+    { icon: '◊', title: 'Terms & Privacy', subtitle: 'Legal information' },
   ];
 
   return (
